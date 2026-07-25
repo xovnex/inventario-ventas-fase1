@@ -7,7 +7,7 @@
 
 const { db } = require("../../db");
 const { productos } = require("../../db/schema");
-const { validarProducto } = require("../../lib/validaciones");
+const { validarProducto, validarCodigoEan } = require("../../lib/validaciones");
 const { obtenerBodyJson } = require("../../lib/parseBody");
 const { eq, asc } = require("drizzle-orm");
 
@@ -31,6 +31,29 @@ module.exports = async (req, res) => {
 };
 
 async function listarProductos(req, res) {
+  // Búsqueda puntual por código EAN, usada por el módulo de ventas al
+  // escanear: /api/productos?codigoEan=7751271014013
+  if (req.query.codigoEan) {
+    const eanCheck = validarCodigoEan(req.query.codigoEan);
+    if (!eanCheck.valido) {
+      return res.status(400).json({ error: eanCheck.error });
+    }
+
+    const [producto] = await db
+      .select()
+      .from(productos)
+      .where(eq(productos.codigoEan, eanCheck.valor))
+      .limit(1);
+
+    if (!producto) {
+      return res.status(404).json({
+        error: `No se encontró ningún producto con el código EAN ${eanCheck.valor}.`,
+      });
+    }
+
+    return res.status(200).json({ producto });
+  }
+
   const filas = await db
     .select()
     .from(productos)
