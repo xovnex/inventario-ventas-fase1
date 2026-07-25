@@ -1,0 +1,19 @@
+{
+  "name": "inventario-ventas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema web de inventario y ventas con escaneo de código de barras EAN",
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node db/migrate.js",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "drizzle-orm": "^0.36.4",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.28.1"
+  }
+}
