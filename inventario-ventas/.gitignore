@@ -1,2 +1,22 @@
+﻿# Dependencias
+node_modules/
+
+# Variables de entorno (contienen credenciales de Neon, NUNCA subir a git)
+.env
+.env.local
+.env*.local
+
+# Vercel
 .vercel
-.env*
+
+# Logs
+npm-debug.log*
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
