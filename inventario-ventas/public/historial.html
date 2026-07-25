@@ -12,11 +12,18 @@
   </header>
 
   <main>
-    <div class="card">
-      <p class="texto-suave">
-        Esta sección se habilita en la Fase 5 (historial de ventas + alertas de stock bajo).
-      </p>
+    <div id="mensaje-global"></div>
+
+    <div class="card" id="resumen-historial">
+      <p class="texto-suave">Cargando resumen…</p>
     </div>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Todas las ventas</h2>
+      <div id="lista-historial">
+        <p class="texto-suave">Cargando historial…</p>
+      </div>
+    </section>
   </main>
 
   <nav class="bottom-nav">
@@ -25,5 +32,8 @@
     <a href="/ventas.html"><span class="icono">🛒</span>Vender</a>
     <a href="/historial.html" class="activo"><span class="icono">📊</span>Historial</a>
   </nav>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/historial.js"></script>
 </body>
 </html>

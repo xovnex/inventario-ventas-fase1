@@ -31,17 +31,36 @@
 
   <script src="/js/utils.js"></script>
   <script>
-    // Resumen mínimo: cuántos productos hay y cuántos con stock bajo.
-    // Se irá enriqueciendo en fases posteriores (Fase 5: alertas).
     document.addEventListener("DOMContentLoaded", async () => {
       const contenedor = document.getElementById("resumen-rapido");
       try {
-        const { productos } = await apiFetch("/api/productos");
-        const stockBajo = productos.filter((p) => p.stockActual <= p.stockMinimo).length;
+        const [{ productos }, resumen] = await Promise.all([
+          apiFetch("/api/productos"),
+          apiFetch("/api/ventas/resumen"),
+        ]);
+
+        const listaAlertas = resumen.productosStockBajo
+          .slice(0, 5)
+          .map(
+            (p) =>
+              `<p style="margin:4px 0;">⚠️ ${escaparHtml(p.nombre)} — quedan ${p.stockActual} (mínimo ${p.stockMinimo})</p>`
+          )
+          .join("");
+
+        const masTexto =
+          resumen.cantidadStockBajo > 5
+            ? `<p class="texto-suave" style="text-align:left; padding:4px 0;">y ${resumen.cantidadStockBajo - 5} más…</p>`
+            : "";
+
         contenedor.innerHTML = `
           <h2 style="margin-top:0;">Resumen</h2>
           <p>📦 ${productos.length} producto(s) registrado(s)</p>
-          <p>⚠️ ${stockBajo} producto(s) con stock bajo</p>
+          <p>🧾 ${resumen.ventasHoy} venta(s) hoy — ${formatearMoneda(resumen.totalVendidoHoy)}</p>
+          ${
+            resumen.cantidadStockBajo > 0
+              ? `<p>⚠️ ${resumen.cantidadStockBajo} producto(s) con stock bajo</p>${listaAlertas}${masTexto}`
+              : `<p>✅ Todo el stock está en niveles saludables</p>`
+          }
         `;
       } catch (err) {
         contenedor.innerHTML = `<p class="texto-suave">No se pudo cargar el resumen todavía.</p>`;
